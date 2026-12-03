@@ -6,6 +6,7 @@ ARG GROUP=device
 ARG GID=987
 ARG WORKDIR=/home/${USER}
 ARG VENV_DIR=${WORKDIR}/venv
+ARG KLIPPER_SHA=master
 
 RUN mkdir -p printer_data/run printer_data/gcodes printer_data/logs printer_data/config
 RUN groupadd -g ${GID} ${GROUP} && \
@@ -23,6 +24,7 @@ WORKDIR ${WORKDIR}
 
 ### Klipper setup ###
 RUN git clone https://github.com/Klipper3d/klipper.git && \
+    git -C klipper checkout ${KLIPPER_SHA} && \
     [ ! -d ${VENV_DIR} ] && python3 -m venv ${VENV_DIR} && \
     ${VENV_DIR}/bin/pip install -r klipper/scripts/klippy-requirements.txt && \
     ${VENV_DIR}/bin/pip install matplotlib numpy==1.25.2 && \
@@ -38,12 +40,12 @@ RUN make && \
 
 COPY docker/klipper/config/octopus.config .config
 RUN make && \
-    mv out/klipper.elf octopus.bin && \
+    mv out/klipper.bin octopus.bin && \
     rm -rf out
 
 COPY docker/klipper/config/ebb.config .config
 RUN make && \
-    mv out/klipper.elf ebb.bin && \
+    mv out/klipper.bin ebb.bin && \
     rm -rf out
 
 USER ${USER}
