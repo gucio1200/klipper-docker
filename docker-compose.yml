@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     user: "0:0"
     entrypoint: [""]
-    command: /home/klippy/klipper/klipper.bin -w
+    command: /home/klippy/klipper/klipper.bin #-w
     volumes:
       - klipper:/home/klippy/klipper
       - ./runtime/config:/home/klippy/printer_data/config
@@ -100,8 +100,8 @@ services:
       timeout: 5s
       retries: 5
     group_add:
-      - 44
-      - 105
+      - "44"
+      - "105"
     volumes:
       - /dev/dri/renderD128:/dev/dri/renderD128
       - /dev/dri/card0:/dev/dri/card0
@@ -115,11 +115,11 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   mainsail:
-    image: ghcr.io/mainsail-crew/mainsail
+    image: ghcr.io/mainsail-crew/mainsail:v2.19.0-unprivileged@sha256:490f9e115fa4abfe4567c815101c6e5b902e93d0bfeb1fb0124a8064451088da
     cpus: 1
     container_name: mainsail
     ports:
-      - 8020:80
+      - 8020:8080
     restart: unless-stopped
     depends_on:
       moonraker:
@@ -129,6 +129,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.mainsail.rule=Host(`mainsail.vcore`)"
+      - "traefik.http.services.mainsail.loadbalancer.server.port=8080"
       - com.centurylinklabs.watchtower.enable=true
     volumes:
       - ./runtime/config/config.json:/usr/share/nginx/html/config.json
@@ -143,11 +144,11 @@ services:
     container_name: ustreamer
     privileged: true
     restart: unless-stopped
-    command: ./ustreamer --host=0.0.0.0 --slowdown --format=mjpeg -r 1280x960 --buffers=3 --drop-same-frames=30 -q 100 --device=/dev/video1
+    command: ./ustreamer --host=0.0.0.0 --slowdown --format=mjpeg -r 1280x960 --buffers=3 --drop-same-frames=30 -q 100 --device=/dev/v4l/by-id/usb-046d_0825_2FADC020-video-index0
     ports:
       - 8080:8080
-    devices:
-      - /dev/video1:/dev/video1
+    volumes:
+      - /dev:/dev
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.cam.rule=Host(`cam.vcore`)"
