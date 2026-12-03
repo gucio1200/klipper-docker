@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [klipper]
-      
+
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -34,12 +34,19 @@ jobs:
       - name: Set up Docker Buildx
         id: buildx
         uses: docker/setup-buildx-action@master
-        
+
       - name: Get Time
         id: time
         uses: nanzm/get-time-action@v2.0
         with:
           format: 'MMDDHH'
+
+      - name: Get Klipper commit
+        id: klipper
+        run: |
+          sha=$(git ls-remote https://github.com/Klipper3d/klipper.git refs/heads/master | cut -f1)
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: Login to DockerHub
         if: github.event_name != 'pull_request'
@@ -54,6 +61,8 @@ jobs:
           builder: ${{ steps.buildx.outputs.name }}
           context: .
           file: ./docker/klipper/Dockerfile
+          build-args: |
+            KLIPPER_SHA=${{ steps.klipper.outputs.sha }}
           platforms: linux/arm64
           push: true
           tags: |
@@ -61,4 +70,4 @@ jobs:
             gucio1200/klipper:${{ steps.time.outputs.time }}
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache,mode=max
-        
+
