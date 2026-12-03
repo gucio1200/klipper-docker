@@ -62,6 +62,9 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    tmpfs:
+      - /home/klippy/klipper/config
+      - /home/klippy/klipper/docs
     volumes:
       - /run/dbus:/run/dbus
       - /run/systemd:/run/systemd
