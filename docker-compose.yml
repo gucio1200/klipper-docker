@@ -14,7 +14,7 @@ services:
       - type: bind
         source: /dev
         target: /dev
-      - klipper:/home/klippy/klipper
+      # - klipper:/home/klippy/klipper
       - ./runtime/config:/home/klippy/printer_data/config
       - ./runtime/gcodes:/home/klippy/printer_data/gcodes
       - logs:/home/klippy/printer_data/logs
@@ -37,7 +37,7 @@ services:
     entrypoint: [""]
     command: /home/klippy/klipper/klipper.bin #-w
     volumes:
-      - klipper:/home/klippy/klipper
+      # - klipper:/home/klippy/klipper
       - ./runtime/config:/home/klippy/printer_data/config
       - ./runtime/gcodes:/home/klippy/printer_data/gcodes
       - logs:/home/klippy/printer_data/logs
@@ -65,9 +65,9 @@ services:
     volumes:
       - /run/dbus:/run/dbus
       - /run/systemd:/run/systemd
-      - klipper:/home/klippy/klipper
-      - moonraker:/home/klippy/moonraker
-      - klipperscreen:/home/klippy/klipperscreen
+      # - klipper:/home/klippy/klipper
+      # - moonraker:/home/klippy/moonraker
+      # - klipperscreen:/home/klippy/klipperscreen
       - ./runtime/config:/home/klippy/printer_data/config
       - ./runtime/gcodes:/home/klippy/printer_data/gcodes
       - logs:/home/klippy/printer_data/logs
@@ -109,7 +109,7 @@ services:
       - /run/systemd:/run/systemd
       - /etc/localtime:/etc/localtime:ro
       - /tmp/.X11-unix:/tmp/.X11-unix
-      - klipperscreen:/home/klippy/klipperscreen
+      # - klipperscreen:/home/klippy/klipperscreen
       - ./runtime/config/KlipperScreen.conf:/home/klippy/.config/KlipperScreen/KlipperScreen.conf
     labels:
       - com.centurylinklabs.watchtower.enable=true
@@ -204,9 +204,9 @@ services:
 #    restart: always
 
 volumes:
-  klipper:
-  klipperscreen:
-  moonraker:
+  # klipper:
+  # klipperscreen:
+  # moonraker:
   run:
     driver_opts:
       type: tmpfs
