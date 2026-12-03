@@ -147,7 +147,7 @@ services:
     container_name: ustreamer
     privileged: true
     restart: unless-stopped
-    command: ./ustreamer --host=0.0.0.0 --slowdown --format=mjpeg -r 1280x960 --buffers=3 --drop-same-frames=30 -q 100 --device=/dev/v4l/by-id/usb-046d_0825_2FADC020-video-index0
+    command: ./ustreamer --host=0.0.0.0 --device-timeout=5 --slowdown --format=mjpeg -r 1280x960 --buffers=3 --drop-same-frames=30 -q 100 --device=/dev/v4l/by-id/usb-046d_0825_2FADC020-video-index0
     ports:
       - 8080:8080
     volumes:
