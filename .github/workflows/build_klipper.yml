@@ -63,7 +63,7 @@ jobs:
           file: ./docker/klipper/Dockerfile
           build-args: |
             KLIPPER_SHA=${{ steps.klipper.outputs.sha }}
-          platforms: linux/arm64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             gucio1200/klipper:latest
