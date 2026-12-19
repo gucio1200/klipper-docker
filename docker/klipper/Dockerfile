@@ -1,4 +1,4 @@
-FROM gucio1200/klipper:base-latest as builder
+FROM ghcr.io/gucio1200/klipper:base-latest as builder
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG USER=klippy

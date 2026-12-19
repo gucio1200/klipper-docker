@@ -3,7 +3,7 @@ version: '2.4'
 services:
 
   klipper:
-    image: gucio1200/klipper:latest
+    image: ghcr.io/gucio1200/klipper:latest
     cpus: 4
     container_name: klipper
     privileged: true
@@ -29,7 +29,7 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   mcu:
-    image: gucio1200/klipper:latest
+    image: ghcr.io/gucio1200/klipper:latest
     container_name: mcu
     privileged: true
     restart: unless-stopped
@@ -46,7 +46,7 @@ services:
       - /dev:/dev
 
   moonraker:
-    image: gucio1200/moonraker:latest
+    image: ghcr.io/gucio1200/moonraker:latest
     cpus: 2
     container_name: moonraker
     privileged: true
@@ -83,7 +83,7 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   klipperscreen:
-    image: gucio1200/klipperscreen:latest
+    image: ghcr.io/gucio1200/klipperscreen:latest
     cpus: 2
     pid: host
     privileged: true
@@ -139,7 +139,7 @@ services:
       - ./runtime/config:/home/klippy/.config
 
   ustreamer:
-    image: gucio1200/ustreamer:latest
+    image: ghcr.io/gucio1200/ustreamer:latest
     cpus: 2
     build:
       dockerfile: ./ustreamer/Dockerfile

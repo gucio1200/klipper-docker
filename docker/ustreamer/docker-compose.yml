@@ -2,7 +2,7 @@ version: '3.4'
 
 services:
   ustreamer:
-    image: gucio1200/ustreamer:aarch64
+    image: ghcr.io/gucio1200/ustreamer:latest
     build:
       dockerfile: ./Dockerfile
       context: .
