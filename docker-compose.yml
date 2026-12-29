@@ -118,7 +118,7 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   mainsail:
-    image: ghcr.io/mainsail-crew/mainsail:v2.19.0-unprivileged@sha256:490f9e115fa4abfe4567c815101c6e5b902e93d0bfeb1fb0124a8064451088da
+    image: ghcr.io/mainsail-crew/mainsail:v2.20.0-unprivileged@sha256:a3fac79b0cb59d409159d328da9c172229960df0b5771765d1f19e3646e46786
     cpus: 1
     container_name: mainsail
     ports:
