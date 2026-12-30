@@ -1,0 +1,46 @@
+--- a/src/core.py
++++ b/src/core.py
+@@ -360,7 +360,7 @@
+         last_live_count = len(LIVE_ALL)
+         last_video_count = len(VIDEO_LIST)
+         while True:
+-            time.sleep(2)
++            time.sleep(60)
+             try:
+                 new_list = build_image_list()
+                 if len(new_list) != last_dataset_count:
+--- a/src/header.py
++++ b/src/header.py
+@@ -182,10 +182,8 @@
+ _BASE_DEPENDENCIES = [
+     {"name": "Pillow", "import": "PIL", "pip": "Pillow", "required": True, "desc": "Image processing (pHash, format conversion)"},
+     {"name": "NumPy", "import": "numpy", "pip": "numpy", "required": False, "desc": "Numerical operations for dedup"},
+-    {"name": "inotify", "import": "inotify", "pip": "inotify", "required": False, "desc": "Filesystem change watching (Linux)"},
+     {"name": "OpenCV", "import": "cv2", "pip": "opencv-python-headless", "required": False, "desc": "Video frame extraction & processing"},
+     {"name": "ONNX", "import": "onnx", "pip": "onnx", "required": False, "desc": "ONNX model format for export"},
+-    {"name": "onnxslim", "import": "onnxslim", "pip": "onnxslim", "required": False, "desc": "ONNX model optimization & slimming"},
+ ]
+ 
+ def get_dependencies(device_type: str = None) -> list[dict]:
+--- a/src/main.py
++++ b/src/main.py
+@@ -141,7 +141,7 @@
+         import time as _time
+         while True:
+             background_warmer_tick()
+-            _time.sleep(3)
++            _time.sleep(60)
+ 
+     bw = threading.Thread(target=_background_warmer, daemon=True)
+     bw.start()
+--- a/src/trainer.py
++++ b/src/trainer.py
+@@ -651,7 +651,7 @@
+             _ss("train")["progress"] = int(epoch / epochs * 100)
+ 
+             # Loss from training
+-            loss = trainer.loss_items if hasattr(trainer, 'loss_items') else None
++            loss = list((trainer.loss_items or {}).values()) or None
+             epoch_data = {"epoch": epoch}
+             if loss is not None:
+                 try:
